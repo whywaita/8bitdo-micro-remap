@@ -49,7 +49,7 @@ Backups are retained in this browser's IndexedDB until explicitly deleted. Clear
 
 If an operation fails, retain the backups, check power and K mode, reconnect, and reread. Select a backup if restoration is needed. Restoration first backs up the current configuration, then asks for confirmation. It restores **supported known fields only**, preserves the current unknown bytes, and lists skipped fields. It does not overwrite the full device payload from an older backup. Verification compares against the prepared overlay.
 
-If recovery fails, disconnect the browser and inspect the controller in the official mobile app. A single-button save was checked on the investigation device and confirmed in the official app; restoration and broader hardware interoperability remain unverified; see [the verification record](docs/hardware-verification.md).
+If recovery fails, disconnect the browser and inspect the controller in the official mobile app. A single-button save was checked on the investigation device and confirmed in the official app; restoration and broader hardware interoperability remain unverified.
 
 ## Profiles
 
@@ -88,11 +88,11 @@ Open `http://127.0.0.1:4174/8bitdo-micro-remap/`. Development remains available 
 
 Production HTML contains a restrictive CSP meta tag and a `no-referrer` meta tag. The CSP excludes inline scripts, eval, plugins, foreign resources, base URLs, and form submissions. A meta policy cannot enforce `frame-ancestors`; GitHub Pages does not provide application-controlled response headers, so the previous Worker header guarantees are not claimed. Web Bluetooth defaults to same-origin access and still requires HTTPS (or localhost), a supported browser, and a user gesture. Browser storage is origin-scoped: other sites under the same `whywaita.github.io` origin share the browser's security boundary; a separate custom domain provides origin isolation.
 
-No backend, Cloudflare account, Worker, Wrangler, or health API is required. Device configuration is never sent to the hosting provider by the application. Actual public deployment and full hardware verification remain separate from automated checks; see the [implementation ledger](docs/implementation-status.md).
+No backend, Cloudflare account, Worker, Wrangler, or health API is required. Device configuration is never sent to the hosting provider by the application. Actual public deployment and full hardware verification remain separate from automated checks.
 
 ## Protocol provenance
 
-The implementation is independently written from protocol facts in [the design](docs/design.md), the USB HID Keyboard/Keypad usage table, and public sanitized observations:
+The implementation is independently written from the USB HID Keyboard/Keypad usage table and the following public sanitized observations:
 
 - [MicroKey Studio protocol notes](https://github.com/WhiteCAN/8bitdo-micro-windows-keymapper/blob/main/docs/protocol-notes.md)
 - [Public observed CRC vectors](https://github.com/WhiteCAN/8bitdo-micro-windows-keymapper/blob/main/tests/MicroKeyStudio.Protocol.Tests/MicroCrc16Tests.cs)

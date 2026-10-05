@@ -4,15 +4,31 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 const root = dirname(fileURLToPath(import.meta.url));
+// Error taxonomy of the first release. Every code needs a screen in the atlas.
+const DOCUMENTED_ERROR_CODES = [
+  "UNSUPPORTED_BROWSER",
+  "CHOOSER_CANCELLED",
+  "CONNECTION_FAILED",
+  "SERVICE_NOT_FOUND",
+  "CHARACTERISTIC_NOT_FOUND",
+  "DISCONNECTED",
+  "WRITE_FAILED",
+  "READ_TIMEOUT",
+  "INCOMPLETE_CONFIG",
+  "INVALID_PACKET",
+  "INVALID_CRC",
+  "CONFLICTING_PAGE",
+  "INVALID_MAPPING",
+  "DEVICE_CHANGED",
+  "BACKUP_FAILED",
+  "COMMIT_FAILED",
+  "VERIFY_FAILED",
+  "STALE_OPERATION",
+];
 test("all documented errors have a reachable screen", () => {
   const index = readFileSync(join(root, "index.html"), "utf8");
-  const impl = readFileSync(join(root, "../impl.md"), "utf8");
-  const codes = impl
-    .split("## 14. Error taxonomy")[1]
-    .match(/```text\n([\s\S]*?)```/)[1]
-    .trim()
-    .split("\n");
-  for (const code of codes) assert.ok(index.includes(code), code);
+  for (const code of DOCUMENTED_ERROR_CODES)
+    assert.ok(index.includes(code), code);
 });
 test("static screens are offline, linked, titled and uniquely identified", () => {
   const files = readdirSync(root).filter((f) => f.endsWith(".html"));

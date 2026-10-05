@@ -1,4 +1,4 @@
-// Independently implemented from the protocol parameters in docs/design.md §7.3.
+// Independently implemented CRC-16 (init 0xffff, reflected poly 0xa001, no xorout).
 export function crc16(data: Uint8Array): number {
   let crc = 0xffff;
   for (const byte of data) {

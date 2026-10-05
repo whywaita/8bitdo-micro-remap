@@ -1,4 +1,5 @@
-// Verbatim observations, docs/design.md §7.8. Unknown fields are not interpreted.
+// Verbatim observations from the public protocol notes linked in README.md
+// ("Protocol provenance"). Unknown fields are not interpreted.
 const OBSERVED_LOAD_PREAMBLE_1 = [
   4, 0x5a, 0, 0, 0, 1, 0, 0xbf, 0x40, 1, 0, 0, 0, 0, 0, 0, 0, 0,
 ];

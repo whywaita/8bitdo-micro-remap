@@ -426,7 +426,7 @@ export class ControllerService {
       // Hardware observation: commit updates offsets 0–1. Their meaning is
       // unknown; preserve them on write, accept the returned bytes only after
       // all four page CRCs and every byte at offsets 2–179 have been verified.
-      // See docs/save-investigation.md. This exception applies only to readback.
+      // This exception applies only to readback.
       if (!equalBytes(snapshot.raw.slice(2), pending.expected.slice(2))) {
         const offsets = Array.from(snapshot.raw.keys()).filter(
           (offset) => snapshot.raw[offset] !== pending.expected[offset],
